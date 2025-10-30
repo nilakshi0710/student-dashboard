@@ -6,11 +6,16 @@
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+:root {
+  font-size: 16px;
+}
+
 body {
   display: flex;
   min-height: 100vh;
   background: #f5f7fa;
   color: #2c3e50;
+  font-size: 1rem; /* uses root size */
 }
 
 /* ================== Sidebar ================== */
@@ -79,7 +84,7 @@ body {
   margin-bottom: 20px;
 }
 
-#marks ul, #marksList {
+#marksList {
   list-style: none;
   padding-left: 0;
 }
@@ -92,10 +97,9 @@ body {
   box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 
-/* ===== Delete Button in Enter Marks Section ===== */
 #marksList button {
   float: right;
-  background: #ff9800;        /* warm orange tone */
+  background: #ff9800;
   color: #fff;
   border: none;
   padding: 4px 8px;
@@ -103,11 +107,10 @@ body {
   cursor: pointer;
   font-size: 13px;
   transition: all 0.3s ease;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
 }
 
 #marksList button:hover {
-  background: #e67e22;        /* darker orange on hover */
+  background: #e67e22;
   transform: scale(1.05);
   box-shadow: 0 4px 10px rgba(0,0,0,0.25);
 }
@@ -142,6 +145,10 @@ form button:hover {
 }
 
 /* ================== Tables ================== */
+.table-wrapper {
+  overflow-x: auto; /* added for responsiveness */
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
@@ -150,6 +157,7 @@ table {
   border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  min-width: 600px; /* optional: ensures table columns keep structure */
 }
 
 th, td {
@@ -181,7 +189,8 @@ th {
 
 /* ================== Login & Register Forms ================== */
 .form-container {
-  width: 350px;
+  max-width: 350px; /* changed from fixed width */
+  width: 90%;         /* for mobile fluidity */
   margin: 80px auto;
   padding: 30px;
   background: #fff;
@@ -210,7 +219,18 @@ button:hover {
   box-shadow: 0 6px 10px rgba(0,0,0,0.15);
 }
 
-/* ================== Responsive ================== */
+/* ================== Responsive Breakpoints ================== */
+/* Tablet & small desktop */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 200px;
+  }
+  .main {
+    margin-left: 200px;
+  }
+}
+
+/* Smaller screens (tablets/small devices) */
 @media (max-width: 768px) {
   .sidebar {
     width: 180px;
@@ -219,10 +239,31 @@ button:hover {
     margin-left: 180px;
   }
   .form-container {
-    width: 90%;
     margin: 50px auto;
+    padding: 20px;
   }
 }
+
+/* Mobile phones */
+@media (max-width: 480px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-radius: 0;
+  }
+  .main {
+    margin-left: 0;
+    padding: 20px;
+    border-left: none;
+  }
+  .form-container {
+    margin: 30px auto;
+    padding: 20px;
+  }
+}
+
 /* ================== Dark Mode ================== */
 body.dark {
   background: #121212;
@@ -243,8 +284,8 @@ body.dark .sidebar {
   background: linear-gradient(135deg, #2c3e50 0%, #34495e 50%, #2c3e50 100%);
 }
 
-body.dark input, 
-body.dark table, 
+body.dark input,
+body.dark table,
 body.dark #marksList li {
   background: #2c2c2c;
   color: #fff;
@@ -265,7 +306,7 @@ body.dark button:hover {
 }
 
 .delBtn {
- background:#e74c3c;
+  background: #e74c3c;
   color: white;
   border: none;
   padding: 5px 8px;
@@ -276,6 +317,7 @@ body.dark button:hover {
 .delBtn:hover {
   background: #c0392b;
 }
+
 #toggleMode {
   background: rgba(255,255,255,0.1);
   border: 1px solid rgba(255,255,255,0.2);
@@ -287,7 +329,6 @@ body.dark button:hover {
   background: rgba(255,255,255,0.25);
 }
 
-/* For dark mode clarity */
 body.dark #toggleMode {
   background: rgba(0,0,0,0.2);
   color: #fff;
