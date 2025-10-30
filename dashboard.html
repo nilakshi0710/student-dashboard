@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   
+
+  <div class="sidebar">
+  <h2>📊 Dashboard</h2>
+  <ul>
+    <li><a href="#" id="tabHome">🏠 Home</a></li>
+    <li><a href="#" id="tabMarks">📝 Enter Marks</a></li>
+    <li><a href="#" id="tabRecords">📂 Records</a></li>
+    <li><button onclick="logout()">🚪 Logout</button></li>
+    <li><button id="toggleMode">🌙 Dark Mode</button></li>
+  </ul>
+</div>
+
+
+  <div class="main">
+    <h2 id="welcome"></h2>
+
+    <div id="home">
+      <p>Welcome to your Student Dashboard!</p>
+    </div>
+
+    <div id="marks" style="display:none;">
+      <h3>🧮 Enter Marks</h3>
+      <form id="marksForm">
+        <input type="text" id="subject" placeholder="Subject" required>
+        <input type="number" id="marksInput" placeholder="Marks (0-100)" min="0" max="100" required>
+        <button type="submit">Add</button>
+      </form>
+
+      <ul id="marksList"></ul>
+
+      <h3>Results:</h3>
+      <p id="total">Total: 0</p>
+      <p id="average">Average: 0</p>
+      <p id="percentage">Percentage: 0%</p>
+      <p id="feedback">Feedback: -</p>
+      <button onclick="saveRecord()">💾 Save Record</button>
+    </div>
+
+    <div id="records" style="display:none;">
+      <h3>📚 Student Records</h3>
+     <table id="recordsTable" border="1" cellpadding="8">
+  <tr><th>Subjects</th><th>Total</th><th>Percentage</th><th>Feedback</th><th>Action</th></tr>
+</table>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
